@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Rsho</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: Arial;
+  overflow: hidden;
+}
+
+#message {
+  font-size: 40px;
+  font-weight: bold;
+  text-align: center;
+  color: pink;
+  animation: colorChange 5s infinite alternate;
+}
+
+@keyframes colorChange {
+  0% { color: pink; }
+  25% { color: red; }
+  50% { color: purple; }
+  75% { color: deeppink; }
+  100% { color: hotpink; }
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp linear;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(-600px); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div id="message"></div>
+
+<script>
+// ---- كتابة الرسالة حرف حرف ----
+let text = "Happy Birthday Rsho ❤️\nWishing you a year full of love, joy, and happiness 💖";
+let i = 0;
+let messageDiv = document.getElementById("message");
+
+function typeText() {
+  if (i <= text.length) {
+    messageDiv.innerHTML = text.substring(0, i).replace(/\n/g,"<br>");
+    i++;
+    setTimeout(typeText, 100);
+  }
+}
+window.onload = typeText;
+
+// ---- قلوب تطير ----
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  heart.innerHTML = "❤️";
+  document.body.appendChild(heart);
+
+  let duration = 3000 + Math.random() * 2000;
+  heart.style.animationDuration = duration + "ms";
+
+  setTimeout(() => heart.remove(), duration);
+}
+
+// قلوب تظهر كل نصف ثانية
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
